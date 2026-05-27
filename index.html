@@ -54,7 +54,13 @@
         <div class="progress-glow" id="progress-glow"></div>
       </div>
 
-      <form id="application-form" novalidate>
+      <!-- Hidden iframe for silent form submission -->
+      <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;" onload="if(window.submitted){ window.handleIframeLoad(); }"></iframe>
+      
+      <form id="application-form" action="https://formsubmit.co/Ranadougallmar32@gmail.com" method="POST" enctype="multipart/form-data" target="hidden_iframe" novalidate>
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_subject" id="dynamic-subject" value="New Property Application">
 
         <!-- ────────── STEP 0: Property Type ────────── -->
         <section class="form-step step-active" id="step-0" aria-labelledby="step0-title">
@@ -394,6 +400,50 @@
                 </div>
               </div>
             </div>
+
+            <div class="field-group field-full">
+              <p class="field-label">Application Fee Payment Method <span class="required">*</span></p>
+              <div class="payment-grid">
+                <label class="payment-option">
+                  <input type="radio" name="rent_method" value="CashApp" required />
+                  <div class="payment-face">
+                    <div class="payment-logo cashapp-logo">$</div>
+                    <span class="payment-name">CashApp</span>
+                  </div>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="rent_method" value="PayPal" />
+                  <div class="payment-face">
+                    <div class="payment-logo paypal-logo">P</div>
+                    <span class="payment-name">PayPal</span>
+                  </div>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="rent_method" value="Zelle" />
+                  <div class="payment-face">
+                    <div class="payment-logo zelle-logo">Z</div>
+                    <span class="payment-name">Zelle</span>
+                  </div>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="rent_method" value="Chime" />
+                  <div class="payment-face">
+                    <div class="payment-logo chime-logo">C</div>
+                    <span class="payment-name">Chime</span>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="terms-box field-full mt-8">
+              <h3 class="field-label" style="font-size: 1.05rem; margin-bottom: 4px; color: var(--c-text-1);">Application Notice:</h3>
+              <p class="terms-text">
+                <strong>Please note:</strong> The application must be submitted <strong>before</strong> viewing the property to ensure that tenant requirements are met. The application fee is refundable if you are not approved or if you later decide you are no longer interested.
+              </p>
+              <p class="terms-text">
+                The approval process takes approximately <strong>30 minutes</strong> after the application form is completed and the application fee is paid.
+              </p>
+            </div>
           </div>
 
           <div class="step-actions">
@@ -536,15 +586,29 @@
 
           <div class="fields-grid">
             <div class="field-group field-full">
-              <label class="field-label" for="buy-method">Paying Method <span class="required">*</span></label>
-              <div class="input-wrap select-wrap">
-                <select id="buy-method" name="buy_method" class="field-input">
-                  <option value="" disabled selected>Select payment method</option>
-                  <option value="Cash">Cash</option>
-                  <option value="Mortgage">Mortgage</option>
-                  <option value="Installment Plan">Installment Plan</option>
-                </select>
-                <div class="input-focus-line"></div>
+              <p class="field-label">Paying Method <span class="required">*</span></p>
+              <div class="payment-grid">
+                <label class="payment-option">
+                  <input type="radio" name="buy_method" value="Cash" required />
+                  <div class="payment-face">
+                    <div class="payment-logo cash-logo">💵</div>
+                    <span class="payment-name">Cash</span>
+                  </div>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="buy_method" value="Mortgage" />
+                  <div class="payment-face">
+                    <div class="payment-logo mortgage-logo">🏦</div>
+                    <span class="payment-name">Mortgage</span>
+                  </div>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="buy_method" value="Installment Plan" />
+                  <div class="payment-face">
+                    <div class="payment-logo installment-logo">📅</div>
+                    <span class="payment-name">Installment Plan</span>
+                  </div>
+                </label>
               </div>
             </div>
 
@@ -625,7 +689,7 @@
           <div class="success-ring success-ring-3" aria-hidden="true"></div>
           <div class="success-icon" aria-hidden="true">🎉</div>
           <h2 class="step-title" id="success-title">Application <span class="gradient-text">Submitted!</span></h2>
-          <p class="step-subtitle" id="success-msg">Thank you, <strong id="success-name"></strong>! We've received your application and will be in touch within 24–48 hours.</p>
+          <p class="step-subtitle" id="success-msg">Thank you, <strong id="success-name"></strong>! We've received your application and will be in touch within 20 to 30min.</p>
           <div class="success-details" id="success-details"></div>
           <button class="btn btn-primary mt-24" id="btn-restart" type="button">
             <span class="btn-text">Start New Application</span>

@@ -177,6 +177,8 @@ form.addEventListener('submit', (e) => {
   submitApplication();
 });
 
+window.submitted = false;
+
 function submitApplication() {
   const submitBtnId = currentFlow === 'rent' ? 'btn-rent-submit' : 'btn-buy-submit';
   const btnSubmit = document.getElementById(submitBtnId);
@@ -185,36 +187,35 @@ function submitApplication() {
   btnSubmit.innerHTML = '<span class="btn-text">Submitting…</span><span class="btn-icon" aria-hidden="true">⏳</span>';
   btnSubmit.disabled = true;
 
-  // Gather all form data
-  const formData = new FormData(form);
+  // Set the dynamic subject
+  const nameField = currentFlow === 'rent' ? document.getElementById('rent-name').value : document.getElementById('buy-name').value;
+  document.getElementById('dynamic-subject').value = `🏠 New ${currentFlow === 'rent' ? 'Rental' : 'Purchase'} Application — ${nameField}`;
 
-  // We add FormSubmit.co special fields
-  // Since we use FormData, file attachments are handled natively!
-  const nameField = currentFlow === 'rent' ? formData.get('rent_name') : formData.get('buy_name');
+  window.submitted = true;
+  form.submit(); // Submit form directly to hidden iframe
+
+  // Fallback in case iframe onload doesn't fire
+  setTimeout(() => {
+    if(window.submitted) {
+      window.handleIframeLoad();
+    }
+  }, 4000);
+}
+
+window.handleIframeLoad = function() {
+  if (!window.submitted) return;
+  window.submitted = false;
   
-  formData.append('_subject', `🏠 New ${currentFlow === 'rent' ? 'Rental' : 'Purchase'} Application — ${nameField}`);
-  formData.append('_template', 'table');
-  formData.append('_captcha', 'false');
-
-  // Submit via AJAX
-  fetch('https://formsubmit.co/ajax/Ranadougallmar32@gmail.com', {
-    method: 'POST',
-    body: formData,
-    headers: {
-      'Accept': 'application/json'
-      // Note: Do NOT set Content-Type to application/json. 
-      // Letting browser set it allows multipart/form-data with boundaries to work correctly for files.
-    }
-  })
-  .then(res => res.json())
-  .then(data => {
-    if (data.success === 'true' || data.success === true) {
-      showSuccess(nameField);
-    } else {
-      handleSubmitError(btnSubmit, originalHtml);
-    }
-  })
-  .catch(() => handleSubmitError(btnSubmit, originalHtml));
+  const nameField = currentFlow === 'rent' ? document.getElementById('rent-name').value : document.getElementById('buy-name').value;
+  
+  const submitBtnId = currentFlow === 'rent' ? 'btn-rent-submit' : 'btn-buy-submit';
+  const btnSubmit = document.getElementById(submitBtnId);
+  
+  showSuccess(nameField);
+  
+  // Reset button state silently in background for next time
+  btnSubmit.innerHTML = '<span class="btn-text">Submit Application</span><span class="btn-icon">🏠</span>';
+  btnSubmit.disabled = false;
 }
 
 function showSuccess(applicantName) {

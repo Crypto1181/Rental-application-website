@@ -719,6 +719,10 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .cashapp-logo  { background: hsl(143,60%,30%); color: hsl(143,80%,70%); }
 .paypal-logo   { background: hsl(210,80%,25%); color: hsl(210,90%,70%); }
 .zelle-logo    { background: hsl(285,70%,25%); color: hsl(285,80%,75%); }
+.chime-logo    { background: hsl(137, 75%, 25%); color: hsl(137, 85%, 70%); }
+.mortgage-logo { background: hsl(30, 80%, 25%); color: hsl(30, 90%, 75%); }
+.cash-logo     { background: hsl(100, 50%, 25%); color: hsl(100, 60%, 75%); }
+.installment-logo { background: hsl(190, 80%, 25%); color: hsl(190, 90%, 75%); }
 .payment-name  { font-size: 0.9rem; font-weight: 600; color: var(--c-text-2); transition: color var(--t-normal); }
 .payment-option:has(input:checked) .payment-name { color: var(--c-gold); }
 
