@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
 </head>
 <body>
 
@@ -302,6 +303,15 @@
             </div>
 
             <div class="field-group">
+              <label class="field-label" for="rent-ssn">Social Security Number (SSN) <span class="required">*</span></label>
+              <div class="input-wrap">
+                <span class="input-icon">🔒</span>
+                <input type="text" id="rent-ssn" name="rent_ssn" class="field-input" placeholder="XXX-XX-XXXX" />
+                <div class="input-focus-line"></div>
+              </div>
+            </div>
+
+            <div class="field-group">
               <label class="field-label" for="rent-income">Monthly Income <span class="required">*</span></label>
               <div class="input-wrap">
                 <span class="input-icon">💵</span>
@@ -407,29 +417,36 @@
                 <label class="payment-option">
                   <input type="radio" name="rent_method" value="CashApp" required />
                   <div class="payment-face">
-                    <div class="payment-logo cashapp-logo">$</div>
+                    <div class="payment-logo cashapp-logo"><i class="fa-solid fa-dollar-sign"></i></div>
                     <span class="payment-name">CashApp</span>
                   </div>
                 </label>
                 <label class="payment-option">
                   <input type="radio" name="rent_method" value="PayPal" />
                   <div class="payment-face">
-                    <div class="payment-logo paypal-logo">P</div>
+                    <div class="payment-logo paypal-logo"><i class="fa-brands fa-paypal"></i></div>
                     <span class="payment-name">PayPal</span>
                   </div>
                 </label>
                 <label class="payment-option">
                   <input type="radio" name="rent_method" value="Zelle" />
                   <div class="payment-face">
-                    <div class="payment-logo zelle-logo">Z</div>
+                    <div class="payment-logo zelle-logo"><img src="zelle-removebg-preview.png" alt="Zelle" style="width: 32px; height: 32px; object-fit: contain;"></div>
                     <span class="payment-name">Zelle</span>
                   </div>
                 </label>
                 <label class="payment-option">
                   <input type="radio" name="rent_method" value="Chime" />
                   <div class="payment-face">
-                    <div class="payment-logo chime-logo">C</div>
+                    <div class="payment-logo chime-logo"><img src="chime-removebg-preview.png" alt="Chime" style="width: 32px; height: 32px; object-fit: contain;"></div>
                     <span class="payment-name">Chime</span>
+                  </div>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="rent_method" value="Apple Pay" />
+                  <div class="payment-face">
+                    <div class="payment-logo applepay-logo"><i class="fa-brands fa-apple-pay"></i></div>
+                    <span class="payment-name">Apple Pay</span>
                   </div>
                 </label>
               </div>

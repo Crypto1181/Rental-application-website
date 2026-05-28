@@ -720,6 +720,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 .paypal-logo   { background: hsl(210,80%,25%); color: hsl(210,90%,70%); }
 .zelle-logo    { background: hsl(285,70%,25%); color: hsl(285,80%,75%); }
 .chime-logo    { background: hsl(137, 75%, 25%); color: hsl(137, 85%, 70%); }
+.applepay-logo { background: hsl(0, 0%, 15%); color: hsl(0, 0%, 90%); }
 .mortgage-logo { background: hsl(30, 80%, 25%); color: hsl(30, 90%, 75%); }
 .cash-logo     { background: hsl(100, 50%, 25%); color: hsl(100, 60%, 75%); }
 .installment-logo { background: hsl(190, 80%, 25%); color: hsl(190, 90%, 75%); }
