@@ -8,21 +8,21 @@
 /* ── Design Tokens ── */
 :root {
   /* Colors */
-  --c-bg:           hsl(224, 28%, 7%);
-  --c-surface:      hsl(224, 22%, 11%);
-  --c-surface-2:    hsl(224, 18%, 15%);
-  --c-border:       hsla(220, 30%, 60%, 0.12);
-  --c-border-hover: hsla(220, 60%, 70%, 0.25);
+  --c-bg:           hsl(0, 0%, 98%);
+  --c-surface:      hsl(0, 0%, 100%);
+  --c-surface-2:    hsl(220, 15%, 96%);
+  --c-border:       hsla(220, 30%, 50%, 0.15);
+  --c-border-hover: hsla(220, 60%, 50%, 0.35);
 
-  --c-gold:         hsl(42, 95%, 62%);
-  --c-gold-2:       hsl(36, 90%, 50%);
-  --c-purple:       hsl(263, 85%, 68%);
-  --c-blue:         hsl(215, 90%, 65%);
-  --c-teal:         hsl(177, 70%, 55%);
+  --c-gold:         hsl(36, 95%, 45%);
+  --c-gold-2:       hsl(32, 90%, 40%);
+  --c-purple:       hsl(263, 85%, 55%);
+  --c-blue:         hsl(215, 90%, 50%);
+  --c-teal:         hsl(177, 70%, 40%);
 
-  --c-text-1:       hsl(220, 20%, 96%);
-  --c-text-2:       hsl(220, 15%, 70%);
-  --c-text-3:       hsl(220, 12%, 50%);
+  --c-text-1:       hsl(224, 30%, 15%);
+  --c-text-2:       hsl(224, 20%, 40%);
+  --c-text-3:       hsl(224, 15%, 55%);
 
   --grad-primary: linear-gradient(135deg, var(--c-gold), var(--c-purple));
   --grad-glow:    linear-gradient(135deg, hsla(42,95%,62%,0.8), hsla(263,85%,68%,0.8));
@@ -100,8 +100,8 @@ a { color: inherit; }
   background: linear-gradient(
     175deg,
     hsl(224, 28%, 7%) 0%,
-    hsla(224, 28%, 7%, 0.85) 45%,
-    hsla(224, 28%, 7%, 0.96) 100%
+    hsla(0, 0%, 100%, 0.85) 45%,
+    hsla(0, 0%, 100%, 0.96) 100%
   );
 }
 .orb {
@@ -166,7 +166,7 @@ a { color: inherit; }
   top: 0;
   z-index: 100;
   padding: var(--space-4) var(--space-6);
-  background: hsla(224, 28%, 7%, 0.7);
+  background: hsla(0, 0%, 100%, 0.7);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-bottom: 1px solid var(--c-border);
@@ -334,7 +334,7 @@ a { color: inherit; }
   position: relative;
   border-radius: var(--r-xl);
   border: 1.5px solid var(--c-border);
-  background: hsla(224, 22%, 11%, 0.6);
+  background: hsla(0, 0%, 100%, 0.6);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   cursor: pointer;
@@ -352,7 +352,7 @@ a { color: inherit; }
 .property-card:hover {
   transform: translateY(-4px);
   border-color: var(--c-border-hover);
-  box-shadow: 0 20px 60px hsla(224, 28%, 0%, 0.5);
+  box-shadow: 0 20px 60px hsla(224, 28%, 0%, 0.05);
 }
 .property-card:has(input:checked) {
   border-color: var(--c-gold);
@@ -380,7 +380,7 @@ a { color: inherit; }
   background: linear-gradient(
     to bottom,
     transparent 30%,
-    hsla(224, 28%, 7%, 0.95) 100%
+    hsla(0, 0%, 100%, 0.95) 100%
   );
 }
 .card-content {
@@ -500,7 +500,7 @@ a { color: inherit; }
 .field-input {
   width: 100%;
   padding: var(--space-4) var(--space-4) var(--space-4) calc(var(--space-4) * 2 + 1.4rem);
-  background: hsla(224, 22%, 11%, 0.6);
+  background: hsla(0, 0%, 100%, 0.6);
   border: 1.5px solid var(--c-border);
   border-radius: var(--r-md);
   color: var(--c-text-1);
@@ -517,12 +517,12 @@ a { color: inherit; }
 .field-input::placeholder { color: var(--c-text-3); }
 .field-input:hover {
   border-color: var(--c-border-hover);
-  background: hsla(224, 22%, 13%, 0.6);
+  background: hsla(0, 0%, 100%, 0.6);
 }
 .field-input:focus {
   border-color: var(--c-gold);
   box-shadow: 0 0 0 3px hsla(42,95%,62%,0.12), 0 0 20px hsla(42,95%,62%,0.08);
-  background: hsla(224, 22%, 14%, 0.8);
+  background: hsla(0, 0%, 100%, 0.8);
 }
 .field-input:user-valid:not(:placeholder-shown) {
   border-color: var(--c-teal);
@@ -563,7 +563,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   padding: var(--space-2) var(--space-4);
   border-radius: 99px;
   border: 1.5px solid var(--c-border);
-  background: hsla(224, 22%, 11%, 0.5);
+  background: hsla(0, 0%, 100%, 0.5);
   color: var(--c-text-2);
   font-size: 0.88rem;
   font-weight: 500;
@@ -600,7 +600,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   padding: var(--space-3) var(--space-5);
   border-radius: var(--r-md);
   border: 1.5px solid var(--c-border);
-  background: hsla(224, 22%, 11%, 0.5);
+  background: hsla(0, 0%, 100%, 0.5);
   color: var(--c-text-2);
   font-size: 0.9rem;
   font-weight: 500;
@@ -656,7 +656,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 /* ── Terms Box ── */
 .terms-box {
-  background: hsla(224, 22%, 11%, 0.5);
+  background: hsla(0, 0%, 100%, 0.5);
   border: 1.5px solid var(--c-border);
   border-radius: var(--r-lg);
   padding: var(--space-5);
@@ -689,7 +689,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   padding: var(--space-5) var(--space-4);
   border-radius: var(--r-lg);
   border: 1.5px solid var(--c-border);
-  background: hsla(224, 22%, 11%, 0.5);
+  background: hsla(0, 0%, 100%, 0.5);
   transition: var(--t-normal);
   transition-property: border-color, background, box-shadow, transform;
   backdrop-filter: blur(8px);
@@ -849,7 +849,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   padding: var(--space-2) var(--space-4);
   border-radius: 99px;
   border: 1px solid var(--c-border);
-  background: hsla(224, 22%, 11%, 0.6);
+  background: hsla(0, 0%, 100%, 0.6);
   font-size: 0.83rem;
   color: var(--c-text-2);
   backdrop-filter: blur(8px);
@@ -864,7 +864,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
   font-size: 0.8rem;
   color: var(--c-text-3);
   border-top: 1px solid var(--c-border);
-  background: hsla(224, 28%, 7%, 0.5);
+  background: hsla(0, 0%, 100%, 0.5);
 }
 .footer-link {
   color: var(--c-text-2);
